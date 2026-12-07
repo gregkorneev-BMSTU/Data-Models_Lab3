@@ -40,11 +40,11 @@ class SqlView:
         caption(app.content, "SQL-запрос", font_name="LabelBold").pack(fill="x", pady=(0, 4))
         editor = frame(app.content, PANEL, True)
         editor.pack(fill="x")
-        self.lines = tk.Text(editor, height=8, width=5, state="disabled", bg="#e8eef6", fg=MUTED,
+        self.lines = tk.Text(editor, height=7, width=5, state="disabled", bg="#e8eef6", fg=MUTED,
                              font=MONO, borderwidth=0, highlightthickness=0, padx=10, pady=11,
                              takefocus=False, wrap="none")
         self.lines.pack(side="left", fill="y")
-        self.input = tk.Text(editor, height=8, bg=PANEL, fg=DARK, insertbackground=DARK, font=MONO,
+        self.input = tk.Text(editor, height=7, bg=PANEL, fg=DARK, insertbackground=DARK, font=MONO,
                              undo=True, borderwidth=0, highlightthickness=0, padx=11, pady=11, wrap="none")
         scroll = ttk.Scrollbar(editor, command=self.input.yview)
         scroll.pack(side="right", fill="y")
