@@ -77,23 +77,23 @@ def decode_value(value, name, declared, fmt):
     return value
 
 
-def export_table(db, table, path, fmt):
+def export_table(db, table, path, fmt): #экспорт
     if fmt not in FORMATS:
         raise ValueError("Выберите формат CSV или JSON.")
     path = Path(path)
     if path.resolve() == db.path or (path.exists() and path.samefile(db.path)):
         raise ValueError("Нельзя перезаписать открытую базу файлом экспорта.")
-    result = db.read_table(table)
+    result = db.read_table(table) #Получение данных из базы
     temporary = None
     try:
         with NamedTemporaryFile(mode="w", encoding="utf-8", newline="", dir=path.parent,
                                 suffix=".tmp", delete=False) as handle:
             temporary = Path(handle.name)
-            if fmt == "CSV":
+            if fmt == "CSV": #Экспорт в CSV
                 writer = csv.writer(handle)
                 writer.writerow(result.columns)
                 writer.writerows(map(encode_csv, row) for row in result.rows)
-            else:
+            else: #Экспорт в JSON
                 records = [dict(zip(result.columns, map(encode_json, row))) for row in result.rows]
                 json.dump(records, handle, ensure_ascii=False, indent=2, allow_nan=False)
                 handle.write("\n")
